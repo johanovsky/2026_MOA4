@@ -3,7 +3,10 @@ import './App.css'
 
 function App() {
   //stavova promenna -> useStates
+  //aktualni stav pocitadla
   const [pocitadlo, setPocitadlo] = useState(0);
+  //aktualni mod pocitadla
+  const [dvakrat, setDvakrat] = useState(false);
 
   //klasicka "old school" JS konstanta
   const MAX_POCITADLO = 10;
@@ -12,14 +15,22 @@ function App() {
   //klas. JS funkce
   function zvysit() {
     if(pocitadlo < MAX_POCITADLO) {
-      setPocitadlo(pocitadlo + 1);
+      if(dvakrat === true) {
+        setPocitadlo(pocitadlo + 2);  
+      } else {
+        setPocitadlo(pocitadlo + 1);
+      }
     }
   }
 
   /*
   function snizit() {
     if(pocitadlo > MIN_POCITADLO) {
-      setPocitadlo(pocitadlo - 1);
+      if(dvakrat === true) {
+        setPocitadlo(pocitadlo - 2);  
+      } else {
+        setPocitadlo(pocitadlo - 1);
+      }
     }
   }
   */
@@ -27,7 +38,11 @@ function App() {
   //arrow function
   const snizit = () => {
     if(pocitadlo > MIN_POCITADLO) {
-      setPocitadlo(pocitadlo - 1);
+      if(dvakrat === true) {
+        setPocitadlo(pocitadlo - 2);  
+      } else {
+        setPocitadlo(pocitadlo - 1);
+      }
     }
   };
 
@@ -35,9 +50,29 @@ function App() {
     <div>
       <h1>React Counter</h1>
       <p>Aktuální hodnota počítadla: {pocitadlo}</p> 
-      <button onClick={zvysit}>Zvýšit</button>&nbsp;&nbsp;
-      <button onClick={snizit}>Snížit</button><br /><br />
-      <button onClick={() => setPocitadlo(0)}>Reset</button>
+      <button 
+        onClick={zvysit}
+        disabled={pocitadlo >= MAX_POCITADLO}
+      >
+        Zvýšit
+      </button>&nbsp;&nbsp;
+      <button 
+        onClick={snizit}
+        disabled={pocitadlo <= MIN_POCITADLO}
+      >
+        Snížit
+      </button><br /><br />
+      <button 
+        onClick={() => setPocitadlo(0)}
+        disabled={pocitadlo === 0}
+      >
+        Reset
+      </button><br /><br />
+      Double: <input
+        type="checkbox"
+        checked={dvakrat}
+        onChange={() => setDvakrat(!dvakrat)}
+      />
     </div>
   )
 }
